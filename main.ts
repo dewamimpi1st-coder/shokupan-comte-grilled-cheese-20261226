@@ -14,8 +14,14 @@ function recipe(): string {
   return `${bread}, ${filling}, ${cooking}, ${trick}.`;
 }
 
+function checkLine(value: string): void {
+  if (value.trim().length === 0) throw new Error("the line must not be empty");
+  if (value.includes("\n")) throw new Error("the line must stay on one line");
+  if (value.length > 200) throw new Error(`bad line: ${value.length} chars`);
+}
+
 const line = recipe();
-if (line.includes("\n") || line.length > 200) throw new Error(`bad line: ${line.length} chars`);
+checkLine(line);
 const target = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, line, "utf8");
