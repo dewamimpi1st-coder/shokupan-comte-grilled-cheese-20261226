@@ -14,10 +14,14 @@ function recipe(): string {
   return `${bread}, ${filling}, ${cooking}, ${trick}.`;
 }
 
+const MAX_LINE_CHARS = 200;
+
 function checkLine(value: string): void {
   if (value.trim().length === 0) throw new Error("the line must not be empty");
   if (value.includes("\n")) throw new Error("the line must stay on one line");
-  if (value.length > 200) throw new Error(`bad line: ${value.length} chars`);
+  if (value.length > MAX_LINE_CHARS) {
+    throw new Error(`bad line: ${value.length} chars, over the ${MAX_LINE_CHARS} cap`);
+  }
 }
 
 const line = recipe();
